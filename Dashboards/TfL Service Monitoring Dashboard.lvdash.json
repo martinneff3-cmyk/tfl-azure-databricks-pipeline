@@ -182,6 +182,18 @@
         "LIMIT 10;\r\n",
         "\r\n"
       ]
+    },
+    {
+      "name": "cb7878f4",
+      "displayName": "Line_id_distinct",
+      "queryLines": [
+        "SELECT \r\n",
+        "\r\n",
+        "DISTINCT \r\n",
+        "line_id\r\n",
+        "\r\n",
+        "FROM tfl_pipeline.gold.line_reliability"
+      ]
     }
   ],
   "pages": [
@@ -244,11 +256,11 @@
               {
                 "name": "main_query",
                 "query": {
-                  "datasetName": "ae07aad3",
+                  "datasetName": "cb7878f4",
                   "fields": [
                     {
-                      "name": "sum(total_lines)",
-                      "expression": "SUM(`total_lines`)"
+                      "name": "countdistinct(line_id)",
+                      "expression": "COUNT(DISTINCT `line_id`)"
                     }
                   ],
                   "disaggregated": false
@@ -267,7 +279,7 @@
               "widgetType": "counter",
               "encodings": {
                 "value": {
-                  "fieldName": "sum(total_lines)"
+                  "fieldName": "countdistinct(line_id)"
                 }
               },
               "data": {
