@@ -174,6 +174,36 @@ The SQL queries and analytical definitions were developed as part of the project
 
 Further screenshots will be added as additional historical data becomes available.
 
+## Dashboard Screenshots
+
+### Initial Deployment
+
+![TfL Dashboard - Initial Deployment](Screenshots/tfl_dashboard_screenshot_01.png)
+
+> This screenshot shows the dashboard shortly after its initial deployment. Historical data collection had only recently started, so time-series visualizations contain a limited number of observations.
+
+### Historical Data Collection – Databricks Free Edition
+
+![TfL Dashboard - Historical Data](Screenshots/tfl_dashboard_screenshot_02.png)
+
+> This screenshot shows the dashboard after multiple successful automated ingestion and pipeline runs in Databricks Free Edition, using Amazon S3 as the raw data landing zone. The additional observations provide a broader historical basis for daily trends and monthly line comparisons.
+
+## Automated Execution – Databricks Free Edition
+
+The project runs automatically in Databricks Free Edition using two independently configured jobs.
+
+A scheduled API ingestion job simulates an external data provider by periodically retrieving TfL data and writing JSON files to Amazon S3.
+
+A separate job uses a **File Arrival Trigger** to detect new raw files and execute the Lakeflow Declarative Pipeline. A one-minute wait after the last detected file change provides an additional buffer before processing.
+
+### Automated Job and Pipeline Runs
+
+![Automated API Ingestion and Lakeflow Pipeline Runs](Screenshots/api_and_pipeline_automated_01.png)
+
+> Databricks Jobs & Pipelines run history showing successful scheduled API ingestion jobs, file-arrival-triggered processing jobs, and their associated Lakeflow pipeline executions.
+
+The run history demonstrates successful repeated automated execution of the event-driven architecture without a direct task dependency between the simulated external data provider and the downstream processing pipeline.
+
 ## Project Structure
 
 The repository separates ingestion, table definitions, transformation logic, and setup scripts.
